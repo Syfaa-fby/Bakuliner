@@ -1,0 +1,239 @@
+/* CSS GLOBAL */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+/* Header dan Navigasi */
+header {
+    background-color: #8B4513; /* Coklat Tua Khas Banjar */
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #FFD700; /* Emas */
+}
+
+.btn-login {
+    background-color: #FFD700;
+    color: #8B4513 !important;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* Hero Section (Pencarian) */
+#hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://picsum.photos/1200/400?river-bridge');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+#hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#searchInput {
+    flex-grow: 1;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1em;
+}
+
+.search-container button {
+    background-color: #FF6347; /* Merah Tomat */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.search-container button:hover {
+    background-color: #E9543B;
+}
+
+/* Bagian Rekomendasi dan Kategori */
+section {
+    padding: 40px 5%;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #8B4513;
+}
+
+/* Daftar Rekomendasi */
+.reko-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    justify-content: center;
+}
+
+.reko-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.reko-card:hover {
+    transform: translateY(-5px);
+}
+
+.reko-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.reko-info {
+    padding: 15px;
+}
+
+.reko-info h3 {
+    margin-top: 0;
+    color: #FF6347;
+}
+
+.reko-info p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.rating {
+    color: #FFD700;
+}
+
+/* Grid Kategori */
+.kategori-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.kategori-item {
+    background-color: #8B4513;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.kategori-item:hover {
+    background-color: #A0522D;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* --- Gaya Khusus Halaman Internal --- */
+.page-content {
+    min-height: calc(100vh - 50px);
+}
+
+/* Halaman Tentang Kalsel */
+#page-tentang-kalsel {
+    padding: 60px 10%;
+    background-color: #fff;
+}
+#page-tentang-kalsel h2 {
+    font-size: 2.5em;
+    color: #8B4513;
+    border-bottom: 3px solid #FF6347;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+.info-card {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+.info-card img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.info-text h3 {
+    color: #FF6347;
+    margin-top: 0;
+}
+
+/* Layout Admin & Turis */
+.admin-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; background-color: #333; color: white; padding-top: 20px; flex-shrink: 0; }
+.sidebar a { display: block; color: white; padding: 15px 20px; text-decoration: none; }
+.admin-content { flex-grow: 1; padding: 30px; background-color: #f8f8f8; }
+.login-page { background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
+.login-box { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 350px; text-align: center; }
+.input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+.btn-submit { background-color: #FF6347; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; cursor: pointer; }
+
+/* Style Turis Area */
+.turis-header { background-color: #f0ad4e; color: white; padding: 30px 5%; }
+.turis-nav a { color: white; text-decoration: none; margin-right: 20px; font-weight: 600; padding-bottom: 5px; border-bottom: 3px solid transparent; }
+.turis-nav a.active { border-bottom: 3px solid white; }
+.turis-content { padding: 40px 5%; }
+.reko-item { display: flex; align-items: center; border: 1px solid #ddd; margin-bottom: 15px; padding: 15px; border-radius: 8px; background: white; }
+.reko-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; margin-right: 20px; }
+.reko-detail h3 { margin-top: 0; color: #FF6347; }
+.btn-remove { background-color: #d9534f; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+.action-btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px; }
+.btn-edit { background-color: #f0ad4e; color: white; }
+.btn-delete { background-color: #d9534f; color: white; }

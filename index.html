@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakulineran - Kuliner Khas Kalimantan Selatan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="page-home" class="page-content">
+        <header>
+            <div class="logo">Bakulineran <i class="fas fa-utensils"></i></div>
+            <nav>
+                <a href="#" onclick="showPage('page-home')">Beranda</a>
+                <a href="#" onclick="showPage('page-home', true)">Kategori</a>
+                <a href="#" onclick="showPage('page-tentang-kalsel')">Tentang Kalsel</a>
+                <a href="#" class="btn-login" onclick="toggleLoginMenu(event)">Login <i class="fas fa-caret-down"></i></a>
+                <div class="login-dropdown" id="loginDropdown" style="display: none; position: absolute; background-color: white; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1; right: 5%; top: 60px; border-radius: 5px; overflow: hidden;">
+                    <a href="#" onclick="showPage('page-admin-login'); closeLoginMenu()" style="color: #333; display: block; padding: 10px 20px; text-align: left; margin: 0;">Admin</a>
+                    <a href="#" onclick="showPage('page-turis'); closeLoginMenu()" style="color: #333; display: block; padding: 10px 20px; text-align: left; margin: 0;">Turis</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section id="hero">
+                <h1>Jelajahi Kuliner Recommended Kalimantan Selatan</h1>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Cari Soto Banjar, Ketupat Kandangan, atau Warung...">
+                    <button onclick="cariKuliner()"><i class="fas fa-search"></i> Cari</button>
+                </div>
+            </section>
+
+            <section id="rekomendasi">
+                <h2>Rekomendasi Terbaik</h2>
+                <div class="reko-list" id="rekoList">
+                    </div>
+            </section>
+
+            <section id="kategori">
+                <h2>Kategori Makanan Khas</h2>
+                <div class="kategori-grid">
+                    <div class="kategori-item" data-kategori="Berat">Makanan Berat</div>
+                    <div class="kategori-item" data-kategori="Jajanan">Jajanan Tradisional</div>
+                    <div class="kategori-item" data-kategori="Lauk">Lauk Pauk Khas</div>
+                    <div class="kategori-item" data-kategori="Oleh-Oleh">Oleh-Oleh & Souvenir</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Bakulineran. Dibuat dengan cinta untuk Kuliner Banjar.</p>
+        </footer>
+    </section>
+    
+    <section id="page-tentang-kalsel" class="page-content" style="display: none;">
+        <header style="background-color: #A0522D;">
+            <div class="logo">Bakulineran <i class="fas fa-utensils"></i></div>
+            <nav>
+                <a href="#" onclick="showPage('page-home')">Beranda</a>
+                <a href="#" onclick="showPage('page-home', true)">Kategori</a>
+                <a href="#" onclick="showPage('page-tentang-kalsel')">Tentang Kalsel</a>
+                <a href="#" class="btn-login" onclick="toggleLoginMenu(event)">Login <i class="fas fa-caret-down"></i></a>
+                <div class="login-dropdown" id="loginDropdownTentang" style="display: none; position: absolute; background-color: white; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1; right: 5%; top: 60px; border-radius: 5px; overflow: hidden;">
+                    <a href="#" onclick="showPage('page-admin-login'); closeLoginMenu('loginDropdownTentang')" style="color: #333; display: block; padding: 10px 20px; text-align: left; margin: 0;">Admin</a>
+                    <a href="#" onclick="showPage('page-turis'); closeLoginMenu('loginDropdownTentang')" style="color: #333; display: block; padding: 10px 20px; text-align: left; margin: 0;">Turis</a>
+                </div>
+            </nav>
+        </header>
+        <div style="padding: 60px 10%;">
+            <h2><i class="fas fa-mountain"></i> Keunikan Rasa dari Banua</h2>
+
+            <div class="info-card">
+                <img src="img/laptop.jpg" alt="Sungai Kalsel">
+                <div class="info-text">
+                    <h3>Warisan Ikan Sungai</h3>
+                    <p>Kuliner Kalsel sangat didominasi oleh hasil sungai dan tambak. Ikan seperti *Haruan (Gabus), **Patin, dan **Papuyu (Betok)* menjadi lauk utama dalam Ketupat Kandangan, Gangan Asam, hingga Nasi Kuning. Cita rasanya gurih dan khas, berbeda dengan olahan ikan laut.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="https://picsum.photos/300/200?rempah-habang" alt="Bumbu Habang">
+                <div class="info-text">
+                    <h3>Ciri Khas Bumbu Habang</h3>
+                    <p>Ciri khas masakan Banjar adalah penggunaan *Bumbu Habang* (Bumbu Merah). Meskipun berwarna merah mencolok, bumbu ini tidak selalu pedas, melainkan kaya rempah seperti kayu manis, cengkih, dan pala. Bumbu ini sering digunakan untuk memasak ayam, telur, hingga daging sapi.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="https://picsum.photos/300/200?pasar-terapung" alt="Pasar Terapung">
+                <div class="info-text">
+                    <h3>Jajanan di Pasar Terapung</h3>
+                    <p>Banyak jajanan tradisional Banjar seperti *Amparan Tatak, **Laksa, dan **Ipau* dapat ditemukan di pasar-pasar tradisional, termasuk Pasar Terapung Siring. Makanan-makanan ini kaya akan santan dan gula merah, memberikan rasa manis legit yang menjadi penutup sempurna.</p>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2025 Bakulineran. Data Budaya Kalimantan Selatan.</p>
+        </footer>
+    </section>
+
+
+    <section id="page-admin-login" class="page-content login-page" style="display: none;">
+        <div class="login-box">
+            <h2>Admin Bakulineran</h2>
+            <form id="adminLoginForm">
+                <div class="input-group">
+                    <label for="admin-username">Username (admin)</label>
+                    <input type="text" id="admin-username" required value="admin">
+                </div>
+                <div class="input-group">
+                    <label for="admin-password">Password (123)</label>
+                    <input type="password" id="admin-password" required value="123">
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+                <p style="margin-top: 20px;"><a href="#" onclick="showPage('page-home')">Kembali ke Beranda</a></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="page-admin-dashboard" class="page-content" style="display: none;">
+        <div class="admin-layout">
+            <div class="sidebar">
+                <h3>Bakulineran Admin</h3>
+                <a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-utensils"></i> Kelola Kuliner</a>
+                <a href="#"><i class="fas fa-comments"></i> Kelola Ulasan</a>
+                <a href="#"><i class="fas fa-user-shield"></i> Pengaturan Akun</a>
+                <a href="#" onclick="showPage('page-home'); alert('Anda telah Logout.')"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+            <div class="admin-content">
+                <h1>Selamat Datang, Admin!</h1>
+
+                <div class="widget-grid">
+                    <div class="widget"><h4>Total Kuliner</h4><p>45</p></div>
+                    <div class="widget"><h4>Ulasan Baru</h4><p>12</p></div>
+                    <div class="widget"><h4>Rekomendasi Pending</h4><p>3</p></div>
+                </div>
+
+                <h2>Manajemen Data Kuliner</h2>
+                <button class="btn-tambah"><i class="fas fa-plus"></i> Tambah Kuliner Baru</button>
+
+                <table>
+                    <thead><tr><th>ID</th><th>Nama Kuliner</th><th>Lokasi</th><th>Rating Rata-rata</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Soto Banjar Bang Amat</td><td>Banjarmasin</td><td>4.8</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete">Hapus</button></td></tr>
+                        <tr><td>2</td><td>Ketupat Kandangan</td><td>Kandangan</td><td>4.6</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete">Hapus</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-turis" class="page-content" style="display: none;">
+        <header style="padding: 15px 5%; background-color: #8B4513;">
+            <div class="logo">Bakulineran <i class="fas fa-utensils"></i></div>
+            <nav><a href="#" onclick="showPage('page-home')">Beranda</a></nav>
+        </header>
+
+        <div class="turis-header">
+            <h1>Selamat Datang, Turis!</h1>
+            <div class="turis-nav">
+                <a href="#" class="active"><i class="fas fa-heart"></i> Favorit Saya</a>
+                <a href="#" onclick="alert('Fitur Ajukan Rekomendasi sedang dibangun.')"><i class="fas fa-pencil-alt"></i> Ajukan Rekomendasi</a>
+                <a href="#" onclick="showPage('page-home'); alert('Anda telah Logout Turis.')"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="turis-content">
+            <h2>Daftar Kuliner Favorit (Wishlist)</h2>
+            <div class="reko-item">
+                <img src="soto banjar.jpg" alt="Soto Banjar">
+                <div class="reko-detail">
+                    <h3>Soto Banjar Bang Amat</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Banjarmasin | <span class="rating" style="color:#FFD700;"><i class="fas fa-star"></i> 4.8</span></p>
+                    <p>Mau dicoba saat: Sarapan pagi hari pertama!</p>
+                </div>
+                <div class="reko-actions"><button class="btn-remove" onclick="alert('Berhasil dihapus dari favorit!')">Hapus</button></div>
+            </div>
+            <p style="margin-top: 30px;">*Fitur ini disimulasikan. Penyimpanan permanen memerlukan koneksi ke database.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script> 
+</body>
+</html>
